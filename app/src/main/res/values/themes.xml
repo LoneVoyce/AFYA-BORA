@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LIGHT BLUE + WHITE THEME: every screen, button, field and switch inherits these colours -->
+    <style name="Theme.ClinicRegister" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/blue_primary</item>
+        <item name="colorPrimaryVariant">@color/blue_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/blue_accent</item>
+        <item name="colorOnSecondary">@color/text_dark</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_dark</item>
+        <item name="colorOnBackground">@color/text_dark</item>
+        <item name="colorError">@color/danger</item>
+        <item name="android:statusBarColor">@color/blue_primary_dark</item>
+        <item name="android:windowBackground">@color/white</item>
+    </style>
+</resources>

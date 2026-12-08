@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/white">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/blue_primary" app:title="@string/app_name"
+        app:titleTextColor="@color/white" />
+
+    <TextView android:id="@+id/tvStatus"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/blue_tint" android:textColor="@color/blue_primary_dark"
+        android:padding="8dp" android:textSize="12sp" android:text="Connecting..." />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- FORM -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/blue_tint" app:cardCornerRadius="12dp"
+                app:cardElevation="0dp" app:strokeColor="@color/blue_accent" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="12dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilId" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="Patient ID (e.g. P0001)">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etId" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="textCapCharacters" android:maxLength="5" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilName" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:hint="Full name">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="textPersonName|textCapWords" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:text="Gender" android:textColor="@color/blue_primary_dark" />
+                    <RadioGroup android:id="@+id/rgGender" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="horizontal">
+                        <RadioButton android:id="@+id/rbFemale" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="Female"
+                            android:buttonTint="@color/blue_primary" />
+                        <RadioButton android:id="@+id/rbMale" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:layout_marginStart="24dp"
+                            android:text="Male" android:buttonTint="@color/blue_primary" />
+                    </RadioGroup>
+                    <TextView android:id="@+id/tvGenderError" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:textColor="@color/danger"
+                        android:textSize="12sp" android:visibility="gone" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAge" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:hint="Age (0-120)">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAge" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="number" android:maxLength="3" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilPhone" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:hint="Phone (07xxxxxxxx or 01xxxxxxxx)">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPhone" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="phone" android:maxLength="10" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:text="Ward" android:textColor="@color/blue_primary_dark" />
+                    <Spinner android:id="@+id/spWard" android:layout_width="match_parent"
+                        android:layout_height="48dp" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swAdmitted" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Currently admitted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CRUD BUTTONS -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnAdd"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="4dp" android:text="Register" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSearch"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="4dp" android:text="Search by ID" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnUpdate"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginEnd="4dp" android:text="Update" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDelete"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginHorizontal="4dp" android:text="Delete"
+                    android:textColor="@color/danger" app:strokeColor="@color/danger" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnClear"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="4dp" android:text="Clear" />
+            </LinearLayout>
+
+            <!-- EXTENSION: filters -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="Patient register"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/blue_primary_dark" />
+            <Spinner android:id="@+id/spFilterWard" android:layout_width="match_parent"
+                android:layout_height="48dp" />
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swAdmittedOnly" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Show admitted only" />
+            <TextView android:id="@+id/tvCount" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="@color/text_muted"
+                android:layout_marginTop="4dp" />
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPatients"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

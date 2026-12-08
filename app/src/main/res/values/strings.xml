@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Afya Bora Patient Register</string>
+    <string-array name="wards">
+        <item>Outpatient</item>
+        <item>Maternity</item>
+        <item>Paediatrics</item>
+        <item>Surgical</item>
+    </string-array>
+</resources>
